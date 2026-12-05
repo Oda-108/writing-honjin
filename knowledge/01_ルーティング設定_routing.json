@@ -1,0 +1,185 @@
+{
+  "policy": "choose_do_not_merge",
+  "default_selected_techniques_max": 6,
+  "first_pass_candidates_max": 12,
+  "second_pass": "必要な引用の原文ページだけ追加で読む",
+  "note": "上限は運用用の目安であり、教材内の普遍則ではない。目的が複数でも最優先を一つ決める。",
+  "routes": [
+    {
+      "id": "word_only",
+      "goal": "構成・文字数を保って語だけを強める",
+      "technique_modules": [
+        "word"
+      ],
+      "lexicon_modules": [
+        "impact",
+        "speed",
+        "curiosity",
+        "everyday"
+      ],
+      "v1_references": [
+        "v1/03_techniques/05_word.jsonl",
+        "v1/03_techniques/07_rhythm.jsonl"
+      ],
+      "default_mode": "lexical_replace",
+      "selection_note": "置換候補を局所的に選ぶ。新しい主張・数字・期間・人物は追加しない。"
+    },
+    {
+      "id": "attention",
+      "goal": "初見の読者に興味を持ってもらう",
+      "technique_modules": [
+        "hook",
+        "subject",
+        "plain_language",
+        "read_reason"
+      ],
+      "lexicon_modules": [
+        "curiosity",
+        "subjects",
+        "everyday"
+      ],
+      "v1_references": [
+        "v1/03_techniques/01_subject.jsonl",
+        "v1/03_techniques/02_hook.jsonl"
+      ],
+      "default_mode": "structural_rewrite",
+      "selection_note": "フックの対象・分かる事実・残す疑問を別々に指定する。"
+    },
+    {
+      "id": "pain_scene",
+      "goal": "悩みの書き出しを具体化する",
+      "technique_modules": [
+        "problem",
+        "customer",
+        "research",
+        "subject"
+      ],
+      "lexicon_modules": [
+        "loss",
+        "everyday",
+        "objection"
+      ],
+      "v1_references": [
+        "v1/03_techniques/03_pain.jsonl"
+      ],
+      "default_mode": "structural_rewrite",
+      "selection_note": "悩みを痛感する時点、今やっている行動、見ている結果から一場面を選ぶ。"
+    },
+    {
+      "id": "desire",
+      "goal": "欲しくなる理由を深める",
+      "technique_modules": [
+        "desire",
+        "plain_language",
+        "customer",
+        "story"
+      ],
+      "lexicon_modules": [
+        "desire",
+        "everyday",
+        "effort"
+      ],
+      "v1_references": [
+        "v1/03_techniques/04_desire.jsonl",
+        "v1/03_techniques/13_expansion.jsonl"
+      ],
+      "default_mode": "structural_rewrite",
+      "selection_note": "特徴→使う場面→できる行為→その先の意味。すべての段を必ず書くという指示ではない。"
+    },
+    {
+      "id": "consideration",
+      "goal": "購入・相談に進まない理由を扱う",
+      "technique_modules": [
+        "objection",
+        "logic",
+        "proof",
+        "price"
+      ],
+      "lexicon_modules": [
+        "objection",
+        "logic"
+      ],
+      "v1_references": [
+        "v1/03_techniques/15_objection.jsonl"
+      ],
+      "default_mode": "structural_rewrite",
+      "selection_note": "促進要素と障害を区別し、未回答の条件に答える。原因を商品に都合よく断定しない。"
+    },
+    {
+      "id": "repeat_reply",
+      "goal": "継続して返信したくなる接点を作る",
+      "technique_modules": [
+        "cta",
+        "incentive",
+        "retention",
+        "story"
+      ],
+      "lexicon_modules": [
+        "cta",
+        "everyday"
+      ],
+      "v1_references": [
+        "v1/03_techniques/10_cta.jsonl"
+      ],
+      "default_mode": "new_draft",
+      "selection_note": "答えやすい対象を一つ示し、次回に何を扱うかを具体化する。架空の特典や返信保証は加えない。"
+    },
+    {
+      "id": "save",
+      "goal": "保存して使える具体性を増やす",
+      "technique_modules": [
+        "plain_language",
+        "line",
+        "analysis",
+        "research"
+      ],
+      "lexicon_modules": [
+        "technical",
+        "logic",
+        "everyday"
+      ],
+      "v1_references": [
+        "v1/03_techniques/13_expansion.jsonl",
+        "v1/03_techniques/14_line.jsonl"
+      ],
+      "default_mode": "structural_rewrite",
+      "selection_note": "読者が次の判断で使う比較項目・手順・基準を具体語にする。"
+    },
+    {
+      "id": "launch",
+      "goal": "複数接点の告知・販売の順番を考える",
+      "technique_modules": [
+        "launch",
+        "sequence",
+        "education",
+        "read_reason",
+        "naming"
+      ],
+      "lexicon_modules": [
+        "curiosity",
+        "cta"
+      ],
+      "v1_references": [
+        "v1/04_source_studies/S04_sequence.jsonl",
+        "v1/04_source_studies/S06_sequence.jsonl"
+      ],
+      "default_mode": "new_draft",
+      "selection_note": "投稿・告知・説明・条件・読了後を別レコードのまま配分する。"
+    },
+    {
+      "id": "source_audit",
+      "goal": "原文・主張の違い・失敗例を確認する",
+      "technique_modules": [
+        "quality",
+        "analysis",
+        "proof"
+      ],
+      "lexicon_modules": [],
+      "v1_references": [
+        "v1/06_evidence"
+      ],
+      "default_mode": "analysis",
+      "selection_note": "原文と比較カードへ戻る。効果を独立検証した結果とは混ぜない。"
+    }
+  ]
+}

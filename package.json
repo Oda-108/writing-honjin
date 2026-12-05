@@ -1,0 +1,16 @@
+{
+  "name": "writing-honjin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:public-local": "PUBLIC_BYOK_ONLY=1 WRITING_AI_PORT=4177 node server.mjs",
+    "build:cf-seed": "node scripts/build-cloudflare-seed.mjs && node scripts/build-manual.mjs",
+    "build:manual": "node scripts/build-manual.mjs",
+    "sync:2nd-brain": "node scripts/sync-2nd-brain-to-d1.mjs",
+    "sync:vault-kb": "node scripts/sync-vault-kb-d1.mjs",
+    "deploy:cloudflare": "bash deploy-cloudflare.sh",
+    "share:temp": "bash share-temporary.sh"
+  }
+}

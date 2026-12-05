@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "執筆本陣 — 左にX・右にAI執筆＆DM営業サイドパネル",
+  "version": "1.0.0",
+  "description": "本物のX（x.com）の右横に執筆本陣を常駐させ、開いているアカウントの0円読み取り・誤垢防止チェック・投稿/DM入力欄への安全な自動セットを行います。",
+  "permissions": ["sidePanel", "activeTab", "scripting", "tabs", "storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "執筆本陣サイドパネルを開く"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content-x.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

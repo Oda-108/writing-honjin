@@ -1,0 +1,30 @@
+name = "writing-honjin"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2025-02-01"
+
+# 静的ファイル（HTML / CSS / JS）を無料枠で高速配信
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# 運営者のAPIキーはここには一切入れません（利用者が自分のブラウザから各自のキーを使います）
+[vars]
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_IMAGE_MODEL = "gemini-3-pro-image"
+DEFAULT_OPENAI_IMAGE_MODEL = "gpt-image-2"
+# 招待した人だけに限定したい場合は、下のコメントを外して合言葉を設定できます
+# ACCESS_PASSCODE = "honjin2026"
+
+# Cloudflare D1（無料枠 5GB SQLite データベース）
+# `bash deploy-cloudflare.sh` を実行すると database_id が自動設定されます
+[[d1_databases]]
+binding = "DB"
+database_name = "writing-honjin-db"
+database_id = "3d39ab8f-b178-44c1-af24-7056cd41dcd3"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
